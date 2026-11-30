@@ -328,6 +328,7 @@
           <div class="dlg-actions">
             <a class="btn btn-wa" id="dlgWa" href="#" target="_blank" rel="noopener">Me interesa — WhatsApp</a>
             <a class="btn btn-ghost" id="dlgMp" href="#" target="_blank" rel="noopener">Ver en Marketplace</a>
+            <a class="btn btn-ghost" id="dlgMaps" href="#" target="_blank" rel="noopener">Ver en Maps</a>
           </div>
           <p class="note">Conecta Inmobiliaria · Agenda tu cita al 729 702 3102. La visita se confirma según disponibilidad.</p>
         </div>
@@ -690,10 +691,11 @@
         {
           id:"independencia", op:"renta", name:"Casa en renta en Colonia Independencia",
           price:15490, priceLabel:"$15,490", per:"/mes",
-          zone:"Colonia Independencia", loc:"Colonia Independencia · Casa en renta con chimenea",
+          zone:"Colonia Independencia", loc:"Dolores Hidalgo 800, Colonia Independencia, Toluca · Casa en renta con chimenea",
           specs:["4 recámaras","2.5 baños","3 autos","Chimenea","Se aceptan mascotas"],
           photos:["assets/img/img-aa503fbc749e.jpg","assets/img/img-fa77c13e849a.jpg","assets/img/img-03dbd1257ca0.jpg","assets/img/img-9f6c415923a4.jpg","assets/img/img-d6387050be2d.jpg"],
           ficha:"assets/img/img-e269d810d7e7.jpg",
+          maps:"https://maps.app.goo.gl/ptas3mQQ9m6PZ1p89",
           alt:"Casa en renta en Colonia Independencia, con chimenea y jardín",
           feats:[
             "4 recámaras; sala y comedor con chimenea de tiro",
@@ -1021,6 +1023,7 @@
                 '<button class="btn btn-gold" type="button" data-video="' + p.id + '">▶ Ver video</button>' +
                 (p.ficha ? '<button class="btn btn-ghost" type="button" data-ficha="' + p.id + '">Ver ficha</button>' : "") +
                 (p.mp ? '<a class="btn btn-ghost" href="' + p.mp + '" target="_blank" rel="noopener">Marketplace</a>' : "") +
+                (p.maps ? '<a class="btn btn-ghost" href="' + p.maps + '" target="_blank" rel="noopener">Ver en Maps</a>' : "") +
               "</div>" +
             "</div>";
           grid.appendChild(card);
@@ -1105,6 +1108,8 @@
         document.getElementById("dlgWa").href = waLink(p);
         var mp = document.getElementById("dlgMp");
         if (p.mp) { mp.href = p.mp; mp.style.display = ""; } else { mp.style.display = "none"; }
+        var maps = document.getElementById("dlgMaps");
+        if (p.maps) { maps.href = p.maps; maps.style.display = ""; } else { maps.style.display = "none"; }
 
         dlgThumbs.innerHTML = "";
         var vbtn = document.createElement("button");
