@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Conecta Inmobiliaria — Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      /* Oswald (condensada estilo Noomo) auto-hospedada: carga en la VM y en el celular */
+      @font-face{font-family:"Oswald"; font-style:normal; font-weight:500; font-display:swap; src:url("img-nomo/fonts/oswald-500.woff2") format("woff2")}
+      @font-face{font-family:"Oswald"; font-style:normal; font-weight:600; font-display:swap; src:url("img-nomo/fonts/oswald-600.woff2") format("woff2")}
+      @font-face{font-family:"Oswald"; font-style:normal; font-weight:700; font-display:swap; src:url("img-nomo/fonts/oswald-700.woff2") format("woff2")}
+      :root{
+        --bg:#faf7f1; --surface:#ffffff; --surface2:#f3ecdc;
+        --ink:#17150f; --ink2:#6b6455; --line:#e3dcc9;
+        --gold:#d9ab2e; --gold-strong:#a97e0f;
+        --wa:#1faa55; --wa-ink:#ffffff;
+        --badge-renta:#17150f; --badge-venta:#a97e0f;
+        --shadow:0 14px 34px rgba(23,21,15,.10);
+        --cond:"Oswald","Arial Narrow","Inter",system-ui,sans-serif;
+      }
+      *{box-sizing:border-box}
+      [hidden]{display:none !important}
+      html{scroll-behavior:smooth; overflow-x:clip}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height:1.5; -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3,.display{font-family:"Inter", system-ui, sans-serif}
+      button,[role="button"],select,input{min-height:2.25rem}
+      .wrap{max-width:1120px; margin:0 auto; padding:0 16px}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:88px 0 8px; text-align:center; overflow:clip}
+      .eyebrow{
+        display:block; width:max-content; margin:0 auto;
+        font-weight:800; font-size:.82rem; letter-spacing:.26em;
+        text-transform:uppercase; color:var(--ink2);
+      }
+      .hero h1{
+        margin:22px 0 0; font-family:"Cinzel", "Times New Roman", serif; font-weight:700; text-transform:uppercase;
+        font-size:clamp(2.9rem, 12.5vw, 6.4rem); line-height:1.04; letter-spacing:.02em;
+        display:inline-block; background:#0f0e0a; color:#fff;
+        padding:clamp(14px,3vw,22px) clamp(12px,4vw,32px) clamp(16px,3vw,26px);
+        border-radius:28px; max-width:100%; box-sizing:border-box;
+      }
+      .hero h1 .gold{
+        display:block; font-size:.36em; font-weight:600; color:#d9ab2e;
+        letter-spacing:.42em; text-indent:.42em; margin-top:.35em;
+      }
+      @media (max-width:560px){
+        .hero h1{font-size:11vw}
+      }
+      .hero .sub{
+        margin:22px auto 0; max-width:56ch; color:var(--ink2);
+        font-size:clamp(1.12rem, 3vw, 1.3rem); line-height:1.55;
+      }
+      .hero .cta-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:26px}
+      .hero-img{
+        margin:32px auto 0; max-width:600px; width:100%;
+        position:relative;
+      }
+      .hero-img .obj-px{will-change:transform}
+      .hero-img .obj-tilt{will-change:transform; transform-style:preserve-3d}
+      .hero-img .obj-float{animation:heroFloat 6s ease-in-out infinite}
+      .hero-img video{
+        width:100%; aspect-ratio:1/1; max-height:460px; margin:0 auto; display:block;
+      }
+      @keyframes heroFloat{
+        0%,100%{transform:translateY(-10px) rotate(-1deg)}
+        50%{transform:translateY(12px) rotate(1deg)}
+      }
+
+      /* ---------- Manifiesto (fórmula Noomo: frase gigante condensada) ---------- */
+      .manifiesto{padding:72px 0 8px; text-align:left}
+      .manifiesto .mani-star{display:block; color:var(--gold-strong); font-size:1.9rem; line-height:1; margin-bottom:18px}
+      .manifiesto p{
+        margin:0; font-family:var(--cond); font-weight:600; text-transform:uppercase;
+        font-size:clamp(2.1rem, 8.5vw, 4.4rem); line-height:1.02; letter-spacing:.01em;
+        color:var(--ink); max-width:20ch;
+      }
+
+      /* ---------- Section head ---------- */
+      .sec-head{
+        display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+        padding:64px 0 4px; flex-wrap:wrap;
+      }
+      .sec-head h2{
+        margin:0; font-family:var(--cond); font-weight:600; text-transform:uppercase;
+        font-size:clamp(3rem, 13vw, 6.5rem); line-height:.95; letter-spacing:.01em;
+      }
+      .sec-head .count{font-size:.95rem; color:var(--ink2); font-weight:600}
+
+      /* ---------- Filters ---------- */
+      .filters{
+        position:sticky; top:0; z-index:20; margin-top:14px;
+        background:var(--bg); padding:16px 0;
+      }
+      .filters .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+      .filters .field{display:inline-flex; align-items:center; gap:7px}
+      .seg{display:inline-flex; background:transparent; border:0; padding:0; gap:2px}
+      .seg button{
+        border:0; background:transparent; color:var(--ink2); cursor:pointer;
+        font-family:"Inter",sans-serif; font-weight:800; font-size:.9rem;
+        padding:8px 18px; border-radius:999px; min-height:2.25rem;
+      }
+      .seg button[aria-pressed="true"]{background:var(--ink); color:#fff}
+      .filters select{
+        font:inherit; font-size:.95rem; font-weight:700; color:var(--ink);
+        background:transparent; border:0;
+        padding:8px 4px; cursor:pointer;
+      }
+      .filters label{font-size:.85rem; color:var(--ink2); font-weight:700}
+
+      /* ---------- Grid / cards (fórmula Noomo: sin caja, foto plana, texto grande) ---------- */
+      .grid{
+        display:grid; gap:64px 24px; padding:28px 0 8px;
+        grid-template-columns:1fr;
+      }
+      @media (min-width:640px){ .grid{grid-template-columns:1fr 1fr} }
+      @media (min-width:1024px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+      .card{
+        background:transparent; border:0; border-radius:0;
+        overflow:visible; box-shadow:none; display:flex; flex-direction:column;
+        animation:cardIn .5s ease both;
+      }
+      @keyframes cardIn{ from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)} }
+      .card .photo{position:relative; aspect-ratio:4/3; background:var(--surface2); cursor:pointer; border-radius:0; overflow:hidden}
+      .card .photo img{width:100%; height:100%; object-fit:cover; display:block}
+      .playbadge{
+        position:absolute; bottom:12px; left:12px; display:inline-flex; align-items:center; gap:7px;
+        background:var(--gold); color:#fff; font-family:"Inter",sans-serif; font-weight:800;
+        font-size:.8rem; padding:7px 13px; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,.28);
+      }
+      .playbadge .tri{width:0; height:0; border-left:9px solid #fff; border-top:5.5px solid transparent; border-bottom:5.5px solid transparent}
+      .badge{
+        position:absolute; top:12px; left:12px;
+        font-family:"Inter",sans-serif; font-weight:800; font-size:.72rem; letter-spacing:.08em;
+        color:#fff; padding:6px 12px; border-radius:999px; text-transform:uppercase;
+      }
+      .badge.renta{background:var(--badge-renta)} .badge.venta{background:var(--badge-venta)}
+      .nphotos{
+        position:absolute; bottom:12px; right:12px;
+        background:rgba(10,9,6,.72); color:#fff; font-size:.78rem; font-weight:600;
+        padding:5px 10px; border-radius:999px;
+      }
+      .card .body{padding:18px 2px 0; display:flex; flex-direction:column; gap:8px; flex:1}
+      .price{font-family:var(--cond); font-weight:600; font-size:2.2rem; line-height:1; letter-spacing:.01em}
+      .price small{font-family:"Inter",system-ui,sans-serif; font-size:.85rem; font-weight:700; color:var(--ink2)}
+      .card h2{font-size:1.32rem; font-weight:800; margin:0; line-height:1.25}
+      .loc{display:flex; gap:6px; align-items:flex-start; color:var(--ink2); font-size:.95rem}
+      .loc svg{flex:none; margin-top:2px}
+      .specs{display:flex; flex-wrap:wrap; gap:2px 0; margin-top:2px}
+      .spec{
+        background:transparent; border:0; border-radius:0;
+        font-size:.92rem; font-weight:600; color:var(--ink2); padding:0; white-space:nowrap;
+      }
+      .spec:not(:first-child)::before{content:"·"; margin:0 8px; color:var(--ink2)}
+      .card .actions{display:flex; gap:8px; margin-top:auto; padding-top:12px}
+      .card .actions2{display:flex; gap:8px; padding-top:8px; flex-wrap:wrap}
+      .card .actions2 .btn{flex:1}
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        font-family:"Inter",sans-serif; font-weight:800; font-size:.92rem;
+        border-radius:999px; padding:11px 18px; text-decoration:none; cursor:pointer;
+        border:1px solid transparent; min-height:2.75rem;
+      }
+      .btn-wa{background:var(--wa); color:var(--wa-ink); flex:1}
+      .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+      .btn-gold{background:var(--ink); color:#fff}
+      .card .btn-ghost{background:transparent; color:var(--ink); border-color:transparent; padding:11px 8px}
+      .card .actions2 .btn{white-space:nowrap}
+      .card .actions2 .btn-ghost{flex:0 0 auto}
+      .btn-ig{background:var(--surface); color:var(--ink); border-color:var(--line)}
+      .btn-dark{background:var(--ink); color:#fff}
+      .iglink{
+        display:inline-flex; align-items:center; gap:8px; margin-top:48px;
+        font-family:"Inter",sans-serif; font-weight:800; font-size:1rem;
+        color:var(--ink); text-decoration:none;
+      }
+      .iglink svg{color:var(--gold-strong)}
+      .foot-btns{display:flex; flex-wrap:wrap; gap:10px}
+      .empty{
+        border:1px dashed var(--line); border-radius:16px; padding:36px 20px;
+        text-align:center; color:var(--ink2); background:var(--surface);
+      }
+
+      /* ---------- Detail dialog ---------- */
+      dialog{
+        border:0; padding:0; width:min(680px, calc(100vw - 24px));
+        max-height:calc(100dvh - 32px); border-radius:22px;
+        background:var(--surface); color:var(--ink); box-shadow:0 24px 60px rgba(0,0,0,.35);
+      }
+      dialog::backdrop{background:rgba(8,7,4,.62)}
+      .dlg-scroll{overflow-y:auto; max-height:calc(100dvh - 32px); border-radius:22px}
+      .dlg-photo{position:relative; aspect-ratio:4/3; background:#000}
+      .dlg-photo img{width:100%; height:100%; object-fit:cover; display:block}
+      .dlg-photo video{width:100%; height:100%; object-fit:contain; display:block; background:#000}
+      .thumb-video{
+        display:flex; align-items:center; justify-content:center; gap:5px;
+        background:var(--gold) !important; color:#fff;
+        font-family:"Inter",sans-serif; font-weight:800; font-size:.78rem;
+      }
+      .dlg-close{
+        position:absolute; top:12px; right:12px; width:44px; height:44px; border-radius:999px;
+        border:0; background:rgba(10,9,6,.72); color:#fff; font-size:1.15rem; cursor:pointer;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .thumbs{display:flex; gap:8px; padding:10px 16px 0; flex-wrap:wrap}
+      .thumbs button{
+        border:2px solid transparent; border-radius:10px; padding:0; overflow:hidden;
+        width:76px; height:58px; cursor:pointer; background:var(--surface2); min-height:0;
+      }
+      .thumbs button[aria-current="true"]{border-color:var(--gold)}
+      .thumbs img{width:100%; height:100%; object-fit:cover; display:block}
+      .dlg-ficha{padding:2px 20px 0}
+      .dlg-ficha img{width:100%; display:block; border-radius:14px; border:1px solid var(--line)}
+      .dlg-body{padding:14px 20px 22px}
+      .dlg-body .price{font-size:1.9rem}
+      .dlg-body h2{font-size:1.25rem; font-weight:800; margin:8px 0 0}
+      .dlg-body .loc{margin-top:6px}
+      .dlg-body .specs{margin-top:10px}
+      .feat{margin:14px 0 0; padding-left:20px; color:var(--ink)}
+      .feat li{margin-bottom:6px}
+      .dlg-h{margin:18px 0 0; font-size:1rem; font-weight:800}
+      .amen-box{margin-top:16px; background:var(--surface2); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+      .amen-box h3{margin:0 0 10px; font-size:1rem; font-weight:800}
+      .amen-grid{display:flex; flex-wrap:wrap; gap:8px}
+      .amen-chip{background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.85rem; font-weight:600}
+      .dlg-actions{display:flex; gap:8px; margin-top:18px; flex-wrap:wrap}
+      .dlg-actions .btn-wa{flex:1}
+      .note{margin:14px 0 0; font-size:.85rem; color:var(--ink2)}
+
+      /* ---------- Footer ---------- */
+      footer{margin-top:88px; background:var(--ink); color:#fff; border-radius:28px 28px 0 0}
+      footer .foot-in{padding:44px 16px 96px; max-width:1120px; margin:0 auto}
+      footer .foot-giant{
+        font-family:var(--cond); font-weight:600; text-transform:uppercase;
+        font-size:clamp(2.8rem, 11vw, 5.4rem); line-height:.98; letter-spacing:.01em;
+        color:#fff; margin:0 0 34px;
+      }
+      footer .brand{font-family:"Inter",sans-serif; font-weight:900; font-size:clamp(1.6rem, 6vw, 2.4rem); text-transform:uppercase; line-height:1; letter-spacing:-.02em}
+      footer p{color:#d5cdb8; margin:10px 0 0; font-size:.95rem; max-width:60ch}
+      footer .btn-wa{flex:none}
+      footer .btn-ig{background:transparent; color:#fff; border-color:#4a4232}
+      .foot-cta{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between}
+      .meta{margin-top:14px; font-size:.85rem; color:var(--ink2)}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .hero-img{animation:none} .card{animation:none} }
+
+      /* ---------- Botón flotante WhatsApp + ventanita de chat ---------- */
+      .wa-fab{
+        position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+        width:60px; height:60px; border:none; border-radius:50%;
+        background:#25D366; color:#fff; cursor:pointer; z-index:60;
+        display:flex; align-items:center; justify-content:center;
+        box-shadow:0 8px 22px rgba(0,0,0,.28);
+      }
+      .wa-fab svg{width:32px; height:32px; fill:#fff}
+      .wa-fab:active{transform:scale(.94)}
+      .wa-chat{
+        position:fixed; right:16px; bottom:calc(88px + env(safe-area-inset-bottom, 0px));
+        width:min(360px, calc(100vw - 32px));
+        max-height:min(520px, 68vh);
+        background:#fff; border-radius:18px; overflow:hidden; z-index:61;
+        box-shadow:0 18px 44px rgba(0,0,0,.28);
+        display:flex; flex-direction:column;
+      }
+      .wa-chat-head{
+        background:#075E54; color:#fff; padding:12px 12px;
+        display:flex; align-items:center; gap:10px; flex:none;
+      }
+      .wa-chat-head img{width:42px; height:42px; border-radius:50%; object-fit:cover; background:#faf7f1; flex:none}
+      .wa-chat-head .who{flex:1; min-width:0}
+      .wa-chat-head .who b{display:block; font-size:.98rem; line-height:1.2}
+      .wa-chat-head .who span{font-size:.8rem; color:#cdeeda; display:flex; align-items:center; gap:5px}
+      .wa-chat-head .who span i{width:7px; height:7px; border-radius:50%; background:#25D366; display:inline-block}
+      .wa-chat-close{
+        background:transparent; border:none; color:#fff; font-size:1.4rem; line-height:1;
+        cursor:pointer; padding:6px 8px; min-height:0; flex:none;
+      }
+      .wa-chat-body{
+        background:#efeae2; padding:14px 12px; overflow-y:auto; flex:1;
+        display:flex; flex-direction:column; gap:8px;
+      }
+      .wa-msg{
+        max-width:82%; padding:9px 12px; border-radius:14px; font-size:.92rem; line-height:1.4;
+        box-shadow:0 1px 2px rgba(0,0,0,.08); flex:none;
+      }
+      .wa-msg.agent{background:#fff; border-top-left-radius:4px; align-self:flex-start}
+      .wa-msg.user{background:#dcf8c6; border-top-right-radius:4px; align-self:flex-end}
+      .wa-quick{display:flex; flex-wrap:wrap; gap:8px; flex:none}
+      .wa-quick button{
+        background:#fff; color:#075E54; border:1px solid #25D366; border-radius:999px;
+        padding:7px 13px; font-size:.86rem; font-weight:600; cursor:pointer; min-height:0;
+      }
+      .wa-quick button:active{background:#e8f8ee}
+      .wa-ask{
+        display:block; width:100%; background:#25D366; color:#fff; border:none;
+        border-radius:999px; padding:11px 14px; font-size:.95rem; font-weight:700;
+        cursor:pointer; min-height:0; flex:none;
+      }
+      .wa-ask:active{transform:scale(.98)}
+      .wa-note{font-size:.78rem; color:#8a8378; text-align:center; margin-top:2px; flex:none}
+      .wa-chat-input{
+        display:flex; gap:8px; align-items:center; padding:10px; background:#fff; flex:none;
+        border-top:1px solid var(--line);
+      }
+      .wa-chat-input input{
+        flex:1; border:1px solid var(--line); border-radius:999px; padding:10px 14px;
+        font-size:.95rem; font-family:inherit; min-width:0; min-height:2.5rem;
+      }
+      .wa-chat-input input:focus{outline:2px solid #25D366; outline-offset:0; border-color:#25D366}
+      .wa-send{
+        width:46px; height:46px; border:none; border-radius:50%; background:#25D366;
+        color:#fff; cursor:pointer; flex:none; display:flex; align-items:center; justify-content:center;
+      }
+      .wa-send svg{width:22px; height:22px; fill:#fff}
+      .wa-send:active{transform:scale(.92)}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <span class="eyebrow">Renta y venta · Valle de Toluca</span>
+        <h1>Conecta<br /><span class="gold">Inmobiliaria</span></h1>
+        <p class="sub">Casas y departamentos en renta y venta en Toluca, Metepec, San Mateo Atenco, Lerma y Zinacantepec, todas en un solo lugar.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="#catalogo">Ver propiedades ↓</a>
+        </div>
+        <div class="hero-img">
+          <div class="obj-px" id="heroPx">
+            <div class="obj-tilt" id="heroTilt">
+              <div class="obj-float">
+                <video id="nodoVideo" autoplay muted loop playsinline preload="auto" poster="img-nomo/nodo-real-3d-poster.webp" aria-label="Nodo de Conecta Inmobiliaria en 3D">
+                  <source src="img-nomo/nodo-real-3d-loop.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="meta">Precios y disponibilidad sujetos a confirmación al momento de tu mensaje.</p>
+      </section>
+
+      <section class="manifiesto">
+        <span class="mani-star">✳</span>
+        <p>Todas las casas del valle, en un solo lugar.</p>
+      </section>
+
+      <div class="sec-head" id="catalogo">
+        <h2>Propiedades</h2>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtros del catálogo">
+        <div class="row">
+          <div class="seg" id="segOp">
+            <button type="button" data-op="todas" aria-pressed="true">Todas</button>
+            <button type="button" data-op="renta" aria-pressed="false">Renta</button>
+            <button type="button" data-op="venta" aria-pressed="false">Venta</button>
+          </div>
+          <span class="field"><label for="selZona">Zona</label>
+          <select id="selZona">
+            <option value="todas">Todas las zonas</option>
+            <option value="Toluca">Toluca</option>
+            <option value="Metepec">Metepec</option>
+            <option value="Providencia, Metepec">Providencia, Metepec</option>
+            <option value="San Mateo Atenco">San Mateo Atenco</option>
+            <option value="Lerma">Lerma</option>
+            <option value="Zinacantepec">Zinacantepec</option>
+          </select></span>
+          <span class="field"><label for="selOrden">Ordenar</label>
+          <select id="selOrden">
+            <option value="destacado">Destacadas</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
+          </select></span>
+        </div>
+      </div>
+
+      <section class="grid" id="grid" aria-live="polite"></section>
+      <div class="empty" id="empty" hidden>
+        <strong>No hay propiedades con ese filtro.</strong><br />
+        Escríbenos por WhatsApp y te buscamos una opción a tu medida.
+      </div>
+      <div style="text-align:center">
+        <a class="iglink" href="https://www.instagram.com/conecta__inmobiliaria/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>@conecta__inmobiliaria en Instagram</a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot-in">
+        <div class="foot-giant">¿Buscas casa?<br />Hablemos.</div>
+        <div class="foot-cta">
+        <div>
+          <div class="brand">Conecta<br />Inmobiliaria</div>
+          <p>¿No viste lo que buscas? Cuéntanos tu presupuesto y la zona que necesitas: te avisamos en cuanto entre una propiedad que te funcione.</p>
+        </div>
+        <div class="foot-btns">
+          <a class="btn btn-ig" href="https://www.instagram.com/conecta__inmobiliaria/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a class="btn btn-wa" href="https://wa.me/527297023102?text=Hola%2C%20busco%20una%20propiedad.%20Mi%20presupuesto%20y%20zona%20son%3A" target="_blank" rel="noopener">WhatsApp 729 702 3102</a>
+        </div>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="dlg" aria-labelledby="dlgName">
+      <div class="dlg-scroll">
+        <div class="dlg-photo">
+          <video id="dlgVideo" controls playsinline preload="metadata" hidden></video>
+          <img id="dlgImg" alt="" />
+          <button class="dlg-close" id="dlgClose" type="button" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="thumbs" id="dlgThumbs"></div>
+        <div class="dlg-ficha" id="dlgFicha" hidden><img id="dlgFichaImg" alt="" /></div>
+        <div class="dlg-body">
+          <div class="price" id="dlgPrice"></div>
+          <h2 id="dlgName"></h2>
+          <div class="loc" id="dlgLoc"></div>
+          <div class="specs" id="dlgSpecs"></div>
+          <ul class="feat" id="dlgFeat"></ul>
+          <h3 class="dlg-h" id="dlgPlantasH" hidden>Distribución por planta</h3>
+          <ul class="feat" id="dlgPlantas" hidden></ul>
+          <div class="amen-box" id="dlgAmenBox" hidden>
+            <h3>Amenidades del fraccionamiento</h3>
+            <div class="amen-grid" id="dlgAmen"></div>
+          </div>
+          <div class="dlg-actions">
+            <a class="btn btn-wa" id="dlgWa" href="#" target="_blank" rel="noopener">Me interesa — WhatsApp</a>
+            <a class="btn btn-ghost" id="dlgMp" href="#" target="_blank" rel="noopener">Ver en Marketplace</a>
+            <a class="btn btn-ghost" id="dlgMaps" href="#" target="_blank" rel="noopener">Ver en Maps</a>
+          </div>
+          <p class="note">Conecta Inmobiliaria · Agenda tu cita al 729 702 3102. La visita se confirma según disponibilidad.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      var WA = "527297023102";
+var PROPS = [
+        
+        {
+          id:"encinos", op:"renta", name:"Residencia en Club de Golf Los Encinos",
+          price:77000, priceLabel:"$77,000", per:"/mes",
+          zone:"Lerma", loc:"Club de Golf Los Encinos, Lerma",
+          specs:["4 recámaras","8 baños","Construcción 600 m²","Elevador","8 estacionamientos","Amueblada"],
+          photos:["../assets/img/img-aecf285b2558.jpg","../assets/img/img-06772ffa6cc5.jpg","../assets/img/img-312ca04797a1.jpg","../assets/img/img-d1ec6a939760.jpg"],
+          alt:"Residencia en Club de Golf Los Encinos, Lerma",
+          feats:[
+            "Renta amueblada con mantenimiento incluido, frente al campo de golf",
+            "Elevador, 2 jardines (uno con vista al campo), cuarto de aseo y amplias terrazas",
+            "Amenidades: campo de golf de 18 hoyos, alberca techada climatizada, canchas de tenis y pádel, gimnasio, áreas infantiles y casa club",
+            "Seguridad 24 horas dentro del club"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1475433548102149"
+        },
+        {
+          id:"crespa", op:"venta", name:"Departamento en La Crespa",
+          price:950000, priceLabel:"$950,000", per:"",
+          zone:"Toluca", loc:"La Crespa, Toluca",
+          specs:["3 recámaras","1 baño","Garage 1 auto"],
+          photos:["../assets/img/img-8686b61a0946.jpg","../assets/img/img-c42bb503ffae.jpg","../assets/img/img-70e235cb5957.jpg","../assets/img/img-0ca1943434ee.jpg"],
+          alt:"Departamento en venta en La Crespa, Toluca",
+          feats:[
+            "Sala-comedor, cocina y pequeño patio de servicio",
+            "Una opción accesible para comprar tu departamento en Toluca"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/2071879130142135"
+        },
+        {
+          id:"atenco", op:"venta", name:"Casa nueva en San Mateo Atenco",
+          price:4190000, priceLabel:"$4,190,000", per:"",
+          zone:"San Mateo Atenco", loc:"San Mateo Atenco · A 30 m de Av. Lerma",
+          specs:["3 recámaras","3 baños","Terreno 120 m²","Construcción 210 m²","3 niveles","3 estacionamientos"],
+          photos:["../assets/img/img-447242df9f5e.jpg","../assets/img/img-eedc62516b28.jpg","../assets/img/img-c97538f4b503.jpg","../assets/img/img-976430e45a53.jpg"],
+          alt:"Casa nueva en venta en San Mateo Atenco",
+          feats:[
+            "Última casa nueva disponible del desarrollo",
+            "Cada recámara con su baño completo",
+            "Diseño moderno y excelentes acabados"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1712183583884849"
+        },
+        {
+          id:"foresta", op:"renta", name:"Penthouse en Foresta Crystal Lagoons",
+          price:25000, priceLabel:"$25,000", per:"/mes",
+          zone:"Metepec", loc:"Foresta Crystal Lagoons, Metepec",
+          specs:["3 recámaras","Roof garden","2 autos","Vistas a la laguna"],
+          photos:["../assets/img/img-a6bea9574cc2.jpg","../assets/img/img-cf9d741941f0.jpg","../assets/img/img-49db1d912128.jpg","../assets/img/img-454bcaa1fc74.jpg"],
+          alt:"Penthouse en Foresta Crystal Lagoons, Metepec",
+          feats:[
+            "3 recámaras con opción a una cuarta",
+            "Roof garden techado con cristal templado y medio baño",
+            "Cocina equipada, cuarto de lavado y vigilancia 24/365",
+            "Casa club: 2 albercas, 2 canchas de pádel, cancha de tenis, gimnasio y restaurante",
+            "También disponible en venta: $4,500,000"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1161688992982765"
+        },
+        {
+          id:"bambu", op:"venta", name:"Casa en La Virgen (Bambú)",
+          price:6500000, priceLabel:"$6,500,000", per:"",
+          zone:"Toluca", loc:"La Virgen, Toluca · Frente al parque y frente a la iglesia",
+          specs:["Terreno 200 m²","Construcción 190 m²","2 plantas","4 baños","Estacionamiento 2 autos"],
+          photos:["../assets/img/img-9ad59a468abc.jpg","../assets/img/img-12f0c00d24cd.jpg","../assets/img/img-7ea0814ebd65.jpg","../assets/img/img-3d079f265b38.jpg"],
+          alt:"Casa en venta en La Virgen (Bambú), Toluca",
+          feats:[
+            "Sala, comedor y salita, con cocina equipada",
+            "Jardín delantero y trasero con terraza y limoneros",
+            "Cisterna y tanque estacionario",
+            "Frente al parque y frente a la iglesia"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1481184483956046"
+        },
+        {
+          id:"inteligente", op:"venta", name:"Casa Inteligente en Privada Zaragoza",
+          price:8499000, priceLabel:"$8,499,000", per:"",
+          zone:"Metepec", loc:"Privada Zaragoza, Bellavista, Metepec",
+          specs:["3 recámaras","4 baños + 2 medios","Terreno 320 m²","Construcción 411 m²","3 niveles","4 autos techados"],
+          photos:["../assets/img/img-fe23d3d764ad.jpg","../assets/img/img-e4e890b04e16.jpg","../assets/img/img-48181d5abe83.jpg","../assets/img/img-5e990096e176.jpg","../assets/img/img-752ad53277a7.jpg"],
+          ficha:"../assets/img/img-d19fbd2eab3b.jpg",
+          alt:"Casa inteligente en Privada Zaragoza, Bellavista, Metepec",
+          feats:[
+            "Domótica completa: cortinas eléctricas, iluminación Philips Hue, cerradura inteligente, videoportero Ring y 9 cámaras de videovigilancia",
+            "Planta baja: estudio, sala y comedor con vista al jardín, cocina integral equipada con alacena y terraza techada con bar exterior",
+            "Recámara principal con vestidor, baño completo y balcón; 2 secundarias, cada una con baño completo",
+            "Segundo nivel: cuarto de servicio con baño, área para mascotas con baño propio y azotea con asoleadero",
+            "Fraccionamiento con acceso controlado y vigilancia; Tren Interurbano a menos de 800 m",
+            "Mantenimiento del fraccionamiento: $2,600/mes"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1763406134735913"
+        },
+        {
+          id:"cascada", op:"renta", name:"Casa en Residencial Cascada del Ángel",
+          price:50000, priceLabel:"$50,000", per:"/mes",
+          zone:"Metepec", loc:"Residencial Cascada del Ángel, Providencia, Metepec",
+          specs:["3 recámaras","3.5 baños","Estudio","Sala de TV","3 autos"],
+          photos:["../assets/img/img-2a22b0248cec.jpg","../assets/img/img-44b271e6ddb5.jpg","../assets/img/img-95a78d343106.jpg","../assets/img/img-656a211b7d41.jpg","../assets/img/img-7355b6544daa.jpg"],
+          ficha:"../assets/img/img-06eadc324c0f.jpg",
+          alt:"Casa en Residencial Cascada del Ángel, Providencia, Metepec",
+          feats:[
+            "3 recámaras, cada una con baño completo y vestidor",
+            "Sala y comedor amplios con chimenea, y cocina equipada con antecomedor",
+            "Estudio/oficina, área de juegos con cantina y mesa de billar, y sala de TV",
+            "Jardín privado, cuarto de servicio y área de lavado",
+            "También disponible en venta: $10,500,000",
+            "Renta con mantenimiento incluido"
+          ],
+          amenidades:["Áreas verdes","Juegos infantiles","Salón de eventos","Vigilancia 24 h","Acceso controlado"],
+          mp:"https://www.facebook.com/marketplace/item/1516319877019188"
+        },
+        {
+          id:"hacienda", op:"venta", name:"Residencia en Hacienda San Antonio",
+          price:17800000, priceLabel:"$17,800,000", per:"",
+          zone:"Metepec", loc:"Hacienda San Antonio, Metepec",
+          specs:["6 recámaras","7.5 baños","Terreno 410 m²","Construcción 520 m²","Cochera 4 autos"],
+          photos:["../assets/img/img-1b58f8b9145f.jpg","../assets/img/img-33fed6826218.jpg","../assets/img/img-cf87e9b4973c.jpg","../assets/img/img-a4a919788c9f.jpg","../assets/img/img-b68e8b2d2e43.jpg"],
+          ficha:"../assets/img/img-21b8f37e2f86.jpg",
+          alt:"Residencia en Hacienda San Antonio, Metepec",
+          feats:[
+            "Estancia con doble altura de 6 m, comedor y cocina integral con desayunador y cubiertas de granito",
+            "Planta baja: recámara de visitas y estudio, cada uno con vestidor y baño completo; terraza cubierta y jardín posterior",
+            "Planta alta: family room, recámara principal con doble vestidor y baño doble, y 3 secundarias con vestidor y baño completo",
+            "Paneles solares, calentador solar, preparación para auto eléctrico y minisplit, y circuito cerrado de seguridad",
+            "Cuarto de servicio con baño completo, bodega, cuarto de lavado y cisterna de 5,000 L",
+            "1 año de garantía sobre vicios ocultos"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1658328529097296"
+        },
+        {
+          id:"virgen", op:"renta", name:"Casa en La Virgen (Gardenias)",
+          price:25000, priceLabel:"$25,000", per:"/mes",
+          zone:"Metepec", loc:"Gardenias Norte 3, Ex Hacienda La Virgen, Metepec",
+          specs:["3 recámaras","2.5 baños","Terreno 600 m²","1 planta","Sótano","4 cajones"],
+          photos:["../assets/img/img-447f5a60f4ac.jpg","../assets/img/img-78ed69903ea4.jpg","../assets/img/img-fb6083efe617.jpg","../assets/img/img-35709be66697.jpg","../assets/img/img-b0301fd8e5d3.jpg"],
+          ficha:"../assets/img/img-fd811bae2893.jpg",
+          alt:"Casa en Gardenias Norte, Ex Hacienda La Virgen, Metepec",
+          feats:[
+            "Casa de una sola planta, pegada al casco de la hacienda",
+            "3 recámaras (una con tapanco), 2 baños completos y medio baño de visitas",
+            "Sala-comedor con chimenea, desayunador, alacena y cuarto de lavado",
+            "Sótano, doble cisterna y árboles frutales",
+            "También disponible en venta: $8,500,000"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1313659130906409"
+        },
+        {
+          id:"bendiciones", op:"venta", name:"Casa y terreno en Lázaro Cárdenas (Bendiciones)",
+          price:14500000, priceLabel:"$14,500,000", per:"",
+          zone:"Metepec", loc:"Lázaro Cárdenas, Metepec",
+          specs:["Terreno ~2,000 m²","Construcción ~400 m²","Uso de suelo comercial"],
+          photos:["../assets/img/img-74196b903d73.jpg","../assets/img/img-f6ea35031eb4.jpg","../assets/img/img-17c2c266140d.jpg","../assets/img/img-d3b14856f767.jpg","../assets/img/img-b0fcc6b15606.jpg"],
+          ficha:"../assets/img/img-5710dd940586.jpg",
+          alt:"Casa con terreno amplio en Lázaro Cárdenas, Metepec",
+          feats:[
+            "Terreno de ~2,000 m² con ~400 m² de construcción",
+            "Ha funcionado como veterinaria: uso de suelo comercial",
+            "Árboles frutales y pinos",
+            "Precio negociable",
+            "Escrituración a cargo del comprador"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1372469398179552"
+        },
+        {
+          id:"matamoros", op:"venta", name:"Residencia en Matamoros, Centro de Metepec",
+          price:50000000, priceLabel:"$50,000,000", per:"",
+          zone:"Metepec", loc:"Mariano Matamoros 102, Barrio San Mateo, Metepec · Centro de Metepec",
+          specs:["Terreno 1,500 m²","2 recámaras","Sauna","10 estacionamientos"],
+          photos:["../assets/img/img-7b9de87b53d7.jpg","../assets/img/img-f8855fd2b3bd.jpg","../assets/img/img-d0c81be5cd84.jpg","../assets/img/img-827e691e7b40.jpg","../assets/img/img-65c94787c0c8.jpg"],
+          ficha:"../assets/img/img-9071c2c40487.jpg",
+          alt:"Patio principal de la residencia en Matamoros, Metepec",
+          feats:[
+            "Terreno de 1,500 m² en el centro de Metepec, con árboles frutales",
+            "2 recámaras con baño completo y walk-in clóset; la principal con sauna",
+            "3 salas, chimenea, cava de vinos y mesa de juegos",
+            "Cocina equipada, bodega, cuarto de servicio con baño completo y cuarto de lavado",
+            "Estacionamiento para 10 autos (2 techados), cisterna de ~10,000 L y tanque estacionario de 800 L"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/2341608499748292"
+        },
+        {
+          id:"ruth-nueva", op:"venta", name:"Casa nueva de 2 pisos — Niños Héroes",
+          price:1350000, priceLabel:"$1,350,000", per:"",
+          zone:"Zinacantepec", loc:"Calle Hernán Flores, Col. Niños Héroes · Por la escuela, a espaldas de la laguna",
+          specs:["2 recámaras","2.5 baños","Construcción 121 m²","Terreno 135.57 m²","Roof garden","Nunca habitada"],
+          photos:["../assets/img/img-c1c2c1526981.jpg","../assets/img/img-44823ff2ce5b.jpg","../assets/img/img-742a880f0197.jpg","../assets/img/img-1b4a9c8cf245.jpg","../assets/img/img-ebf47e8fa7ed.jpg"],
+          ficha:"../assets/img/img-4dc6830fb7d9.jpg",
+          alt:"Casa nueva de dos pisos en Col. Niños Héroes",
+          feats:[
+            "Casa nueva de 2 pisos, terminada hace ~2 años y nunca habitada",
+            "Planta baja: recibidor, sala-comedor, cocina con desayunador, patio de servicio y medio baño",
+            "Planta alta: 2 recámaras, cada una con baño completo",
+            "Azotea con roof garden, con acceso desde una recámara",
+            "Cochera del conjunto para 6 autos",
+            "Venta solo con recursos propios (contado): cesión de derechos, constancia de posesión y ratificación ante notario"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1531984028753848"
+        },
+        {
+          id:"ruth-piso", op:"venta", name:"Casa de un piso — Niños Héroes",
+          price:1700000, priceLabel:"$1,700,000", per:"",
+          zone:"Zinacantepec", loc:"Calle Hernán Flores, Col. Niños Héroes · Por la escuela, a espaldas de la laguna",
+          specs:["Recámara principal + espacio con arco","2 baños","Construcción 140 m²","Terreno 168.34 m²","1 piso"],
+          photos:["../assets/img/img-6aa691444b51.jpg","../assets/img/img-2758ce256469.jpg","../assets/img/img-0f449b7e5e02.jpg","../assets/img/img-ca2d7bc29949.jpg"],
+          ficha:"../assets/img/img-46089b6e64c9.jpg",
+          alt:"Casa de un piso en Col. Niños Héroes",
+          feats:[
+            "Casa de un piso, lista para habitar",
+            "Recibidor a desnivel, sala-comedor y cocina con desayunador",
+            "Recámara principal con baño completo, más un baño completo adicional",
+            "Espacio con arco que puede tomarse como segunda recámara",
+            "Patio de servicio, cuarto de lavado y escalera terminada para construir el segundo piso",
+            "Venta solo con recursos propios (contado): cesión de derechos y constancia de posesión"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/40027526340195688"
+        },
+        {
+          id:"ruth-conjunto", op:"venta", name:"Conjunto de 2 casas — Niños Héroes",
+          price:3050000, priceLabel:"$3,050,000", per:"",
+          zone:"Zinacantepec", loc:"Calle Hernán Flores, Col. Niños Héroes · Por la escuela, a espaldas de la laguna",
+          specs:["2 casas juntas","Terreno 303.91 m²","Construcción 261 m²","Cochera 6 autos"],
+          photos:["../assets/img/img-ebf47e8fa7ed.jpg","../assets/img/img-c1c2c1526981.jpg","../assets/img/img-6aa691444b51.jpg","../assets/img/img-44823ff2ce5b.jpg"],
+          ficha:"../assets/img/img-f1db4356dec1.jpg",
+          alt:"Conjunto de dos casas en Col. Niños Héroes",
+          feats:[
+            "Las dos casas juntas en un solo conjunto: la nueva de 2 pisos y la de un piso",
+            "Casa nueva: 2 recámaras con baño y roof garden, nunca habitada — $1,350,000 por separado",
+            "Casa de un piso: recámara principal con baño y escalera lista para el segundo piso — $1,700,000 por separado",
+            "Cochera compartida para 6 autos; el proyecto original era casa + salón de fiestas",
+            "Venta solo con recursos propios (contado): cesión de derechos y constancia de posesión"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1696176722015359"
+        },
+        {
+          id:"acantto", op:"renta", name:"Departamento amueblado en ACANTTO",
+          price:22900, priceLabel:"$22,900", per:"/mes",
+          zone:"Metepec", loc:"ACANTTO, Metepec",
+          specs:["3 recámaras","2 baños","112 m²","2 cajones","Amueblado"],
+          photos:["../assets/img/img-b308fb210cbd.jpg","../assets/img/img-0f4e21448427.jpg","../assets/img/img-8888986cff4f.jpg","../assets/img/img-4aaf67ea8cb4.jpg","../assets/img/img-55817d91a289.jpg"],
+          ficha:"../assets/img/img-3923a96c09f7.jpg",
+          alt:"Departamento amueblado en ACANTTO, Metepec",
+          feats:[
+            "Departamento amueblado en renta con mantenimiento incluido (servicios aparte)",
+            "Sala-comedor, cocina abierta equipada y área de lavado con centro de lavado",
+            "3 recámaras y 2 baños completos",
+            "Amenidades del desarrollo: gimnasio, Business Center y salón de usos múltiples"
+          ]
+        },
+        {
+          id:"hacienda-un-nivel", op:"venta", name:"Residencia de un solo nivel en Hacienda San Antonio",
+          price:9300000, priceLabel:"$9,300,000", per:"",
+          zone:"Metepec", loc:"Hacienda San Antonio, Metepec · Un solo nivel",
+          specs:["3 recámaras","3 baños","Terreno 402 m²","Construcción 280 m²","Garage 2 autos"],
+          photos:["../assets/img/img-dcb9fdf2589e.jpg","../assets/img/img-3ec18ffcf655.jpg","../assets/img/img-2ec0d773e223.jpg","../assets/img/img-bbce1e47da40.jpg","../assets/img/img-7439c7ec05ae.jpg"],
+          ficha:"../assets/img/img-7b7b8a8d6b1f.jpg",
+          alt:"Residencia de un solo nivel en Hacienda San Antonio, Metepec",
+          feats:[
+            "Casa de un solo nivel: 3 recámaras, todas con vestidor y baño completo",
+            "Alberca climatizada y techada",
+            "Sala-comedor con doble altura, cocina integral, biblioteca/estudio y sala de TV",
+            "Bodega, despensa, área de lavado y jardín frontal",
+            "Garage techado para 2 autos y seguridad 24/7"
+          ]
+        },
+        {
+          id:"residencia-49900", op:"renta", name:"Residencia en venta o renta",
+          price:49900, priceLabel:"$49,900", per:"/mes",
+          zone:"Providencia, Metepec", loc:"Calle Toledo, Providencia, Metepec",
+          specs:["4 recámaras","Terreno 750 m²","Construcción 560 m²","Jardín 400 m²","6 autos"],
+          photos:["../assets/img/img-d87f4430b833.jpg","../assets/img/img-ce84434aa544.jpg","../assets/img/img-2d875a4dc8df.jpg","../assets/img/img-6e86892a221f.jpg","../assets/img/img-fbe572cb9a2c.jpg"],
+          ficha:"../assets/img/img-a4a086672afd.jpg",
+          alt:"Residencia en venta o renta",
+          feats:[
+            "Residencia en venta o renta: $49,900/mes (venta: $24,000,000)",
+            "4 recámaras, cada una con vestidor, baño completo y calefacción",
+            "Sótano con cava, estudio, sala de TV/juegos y cuarto de servicio con baño",
+            "Cabina de vapor, muro llorón, terraza cubierta y ducto de ropa",
+            "Jardín de 400 m² y estacionamiento para 6 autos (4 techados)",
+            "Doble caseta de seguridad 24/7"
+          ],
+          ctaWa:"Hola, vi la residencia en venta o renta ($49,900/mes) en su catálogo. ¿Me pueden confirmar si está disponible en renta o en venta ($24,000,000)? Quisiera agendar una visita."
+        },
+        {
+          id:"san-carlos", op:"renta", name:"Casa de un piso en San Carlos",
+          price:55000, priceLabel:"$55,000", per:"/mes",
+          zone:"Metepec", loc:"Fraccionamiento San Carlos, Metepec · Con vista al campo de golf",
+          specs:["2 recámaras","3 baños","Terreno 331 m²","Garage 2 autos","Vista al green"],
+          photos:["../assets/img/img-968b3b09ab37.jpg","../assets/img/img-95e72ac8aad7.jpg","../assets/img/img-e618b9025ea2.jpg","../assets/img/img-2ba090b35b1f.jpg","../assets/img/img-43b5f70301b8.jpg"],
+          ficha:"../assets/img/img-4f4bb49a83d4.jpg",
+          alt:"Casa de un piso en San Carlos, con vista al campo de golf",
+          feats:[
+            "Casa de un piso con vista al campo de golf",
+            "2 recámaras en planta baja, cada una con baño completo y vestidor",
+            "Cocina abierta, comedor con vista al green, terraza con asador y área de bar",
+            "Sala de TV, sala de cine y sala de juegos con baño en planta alta",
+            "Área de despensa y lavado, oficinas y área de servicio",
+            "Acceso controlado 24/7 y garage para 2 autos",
+            "También disponible en venta: $19,000,000"
+          ],
+          ctaWa:"Hola, vi la casa de San Carlos ($55,000/mes) en su catálogo. ¿Me pueden confirmar si está disponible en renta o en venta ($19,000,000)? Quisiera agendar una visita."
+        },
+        {
+          id:"atenco-3990", op:"venta", name:"Casa en San Mateo Atenco (conjunto de 18 casas)",
+          price:3990000, priceLabel:"$3,990,000", per:"",
+          zone:"San Mateo Atenco", loc:"San Mateo Atenco · Conjunto de 18 casas, sin cuota de mantenimiento",
+          specs:["3 recámaras","Terreno 134.52 m²","Construcción 176.30 m²","Roof top","3 autos"],
+          photos:["../assets/img/img-772a272b83b3.jpg","../assets/img/img-94f48dc2623a.jpg","../assets/img/img-fc376aae07f9.jpg","../assets/img/img-3393be6df2b0.jpg","../assets/img/img-c5945973ce02.jpg"],
+          ficha:"../assets/img/img-cf85bc38d786.jpg",
+          alt:"Casa en venta en San Mateo Atenco",
+          feats:[
+            "3 recámaras; la principal con baño completo y clóset",
+            "Roof top con medio baño y área de lavado",
+            "Sala de TV, cisterna y tinaco, calentador solar y tanque estacionario",
+            "Portón con acceso controlado desde el celular; 3 autos",
+            "Conjunto de solo 18 casas, sin cuota de mantenimiento",
+            "Libre de gravamen; se aceptan todos los créditos"
+          ]
+        },
+        {
+          id:"independencia", op:"renta", name:"Casa en renta en Colonia Independencia",
+          price:14900, priceLabel:"$14,900", per:"/mes",
+          zone:"Colonia Independencia", loc:"Dolores Hidalgo 800, Colonia Independencia, Toluca · Casa en renta con chimenea",
+          specs:["4 recámaras","2.5 baños","3 autos","Chimenea","Se aceptan mascotas"],
+          photos:["../assets/img/img-aa503fbc749e.jpg","../assets/img/img-fa77c13e849a.jpg","../assets/img/img-03dbd1257ca0.jpg","../assets/img/img-9f6c415923a4.jpg","../assets/img/img-d6387050be2d.jpg"],
+          ficha:"../assets/img/img-e269d810d7e7.jpg",
+          maps:"https://maps.app.goo.gl/ptas3mQQ9m6PZ1p89",
+          alt:"Casa en renta en Colonia Independencia, con chimenea y jardín",
+          feats:[
+            "4 recámaras; sala y comedor con chimenea de tiro",
+            "2 baños completos y medio baño de visitas",
+            "Cocina equipada con cubierta de granito",
+            "Área de lavado y bodega; patio y jardín con fuente",
+            "Estacionamiento para 3 autos; persianas, cisterna, tinaco y calentador de gas LP",
+            "Vigilancia 24/7, acceso por control, cerco electrificado y jardines para eventos",
+            "Se aceptan mascotas; mantenimiento incluido en el precio",
+            "Requisitos: un mes de depósito, un mes de renta y póliza jurídica"
+          ],
+          ctaWa:"Hola, vi la casa en renta en Colonia Independencia ($14,900/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita."
+        },
+        {
+          id:"lazaro-cardenas", op:"venta", name:"Casa en venta en Col. Agrícola Lázaro Cárdenas",
+          price:7850000, priceLabel:"$7,850,000", per:"",
+          zone:"Metepec", loc:"Col. Agrícola Lázaro Cárdenas · Metepec · A 5 min del Tec",
+          specs:["3 recámaras","3.5 baños","265 m² terreno","3 autos","Comunidad cerrada"],
+          photos:["../assets/img/img-19edaa34b02a.jpg","../assets/img/img-29ea78f1a10b.jpg","../assets/img/img-eb8bf35fbebc.jpg","../assets/img/img-0a6e65a1b02f.jpg","../assets/img/img-4355c0965a83.jpg"],
+          ficha:"../assets/img/img-fa906424bd5f.jpg",
+          alt:"Casa en venta en Col. Agrícola Lázaro Cárdenas, Metepec, 3 niveles",
+          feats:[
+            "3 recámaras, cada una con baño completo; medio baño para visitas",
+            "Sala de TV; roof garden y jardín",
+            "Cuarto de lavado y cuarto de servicio; cisterna",
+            "3 lugares de estacionamiento techado",
+            "Casa club, cancha de pádel y salón de eventos",
+            "Biblioteca infantil y área de juegos",
+            "Comunidad cerrada con amenidades",
+            "Libre de hipoteca; se aceptan recursos propios o financiamiento"
+          ],
+          ctaWa:"Hola, vi la casa en venta en Col. Agrícola Lázaro Cárdenas, Metepec ($7,850,000) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita."
+        },
+        {
+          id:"un-solo-nivel", op:"venta", name:"Residencia de un solo nivel",
+          price:5298000, priceLabel:"Desde $5,298,000", per:"",
+          zone:"Metepec", loc:"Av. Estado de México, Metepec",
+          specs:["3 recámaras","2 baños","200 m² terreno","2 autos","Un solo nivel"],
+          photos:["../assets/img/img-86732e300eea.jpg","../assets/img/img-3c3ba157081e.jpg","../assets/img/img-c6ed23cdd5c7.jpg","../assets/img/img-415ce981665f.jpg","../assets/img/img-24d46622f14f.jpg"],
+          ficha:"../assets/img/img-a63fe0b285a7.jpg",
+          alt:"Residencia de un solo nivel en venta, desde $5,298,000",
+          feats:[
+            "3 recámaras; principal con vestidor y baño completo",
+            "Sala y comedor con doble altura",
+            "Cocina integral equipada",
+            "Terraza y jardín trasero privado",
+            "Cuarto de lavado independiente; cochera para 2 autos",
+            "Seguridad 24/7 y acceso controlado",
+            "Terreno 200 m²; construcción 152 m²",
+            "Modelo en desarrollo; precio desde $5,298,000"
+          ],
+          ctaWa:"Hola, vi la residencia de un solo nivel (desde $5,298,000) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita."
+        },
+        {
+          id:"casa-5750000", op:"venta", name:"Casa en venta cerca del Tec de Monterrey",
+          price:5750000, priceLabel:"$5,750,000", per:"",
+          zone:"Las Torres", loc:"Cerca del Tec de Monterrey, Las Torres",
+          specs:["3 recámaras","3.5 baños","261 m² terreno","3 autos","Acceso controlado"],
+          photos:["../assets/img/img-3f77d2ee9c08.jpg","../assets/img/img-1befb034c231.jpg","../assets/img/img-c67c92eb7d25.jpg","../assets/img/img-69937803b7b7.jpg","../assets/img/img-63b53914809d.jpg"],
+          ficha:"../assets/img/img-cad32682e689.jpg",
+          alt:"Casa en venta cerca del Tec de Monterrey, Las Torres, 3 recámaras",
+          feats:[
+            "3 recámaras; sala y comedor en concepto abierto",
+            "Cocina equipada con área de almacén",
+            "Sala de TV con balcón; jardín lateral",
+            "Cuarto de lavado y área de tendido; cuarto de servicio con baño",
+            "Garage para 3 autos",
+            "Acceso controlado 24/7",
+            "Salón de usos múltiples; gimnasio con vapor y regaderas",
+            "Jardín con juegos infantiles"
+          ],
+          ctaWa:"Hola, vi la casa en venta cerca del Tec de Monterrey ($5,750,000) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/29615963898029624"
+        },
+        {
+          id:"pedregal-del-bosque", op:"renta", name:"Casa en renta en Pedregal del Bosque",
+          price:22500, priceLabel:"$22,500", per:"/mes",
+          zone:"Pedregal del Bosque", loc:"Pedregal del Bosque · Casa en renta con jardín",
+          specs:["3 recámaras","3 baños","3 autos","Jardín amplio","No se aceptan mascotas"],
+          photos:["../assets/img/img-9388617e9c31.jpg","../assets/img/img-e95773d483cd.jpg","../assets/img/img-8ac308429a6a.jpg","../assets/img/img-8f204963cb80.jpg","../assets/img/img-69464972ac44.jpg"],
+          ficha:"../assets/img/img-c55e37bd8ff6.jpg",
+          alt:"Casa en renta en Pedregal del Bosque, 3 recámaras con jardín",
+          feats:[
+            "3 recámaras, cada una con clóset y baño completo",
+            "Sala y estancia; comedor con doble altura",
+            "Sala de TV; cuarto de servicio con baño",
+            "Cuarto de lavado; amplio jardín",
+            "Garage para 3 autos; cerca electrificada",
+            "Fraccionamiento de aproximadamente 50 casas; 9 cajones para visitas",
+            "Mantenimiento incluido: poda, basura, seguridad y alumbrado",
+            "No se aceptan mascotas"
+          ],
+          ctaWa:"Hola, vi la casa en renta en Pedregal del Bosque ($22,500/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/2631253670705009"
+        },
+        {
+          id:"la-esperanza", op:"renta", name:"Casa en renta o venta en La Esperanza",
+          price:18500, priceLabel:"$18,500", per:"/mes",
+          zone:"Zinacantepec", loc:"Residencial La Esperanza, Zinacantepec",
+          specs:["3 recámaras","2.5 baños","270 m² terreno","2 autos","Seguridad 24/7"],
+          photos:["../assets/img/img-d14445431344.jpg","../assets/img/img-621de14e85cb.jpg","../assets/img/img-ce62a5851538.jpg","../assets/img/img-cb70dbb7d636.jpg","../assets/img/img-630fc86e1b9d.jpg"],
+          ficha:"../assets/img/img-a642a345319a.jpg",
+          alt:"Casa en renta o venta en Residencial La Esperanza, Zinacantepec",
+          feats:[
+            "3 recámaras; principal con vestidor y baño con tina",
+            "Amplia sala y comedor; cocina integral con despensa",
+            "Bar o estudio; oratorio; estudio adicional o cuarta habitación",
+            "Tapanco con clóset; sala de TV; jardín",
+            "Cuarto de servicio con baño; área de lavado; bodegas",
+            "Garage para 2 autos con portón eléctrico; seguridad 24/7",
+            "Renta incluye mantenimiento de $800",
+            "También en venta: $7,000,000"
+          ],
+          ctaWa:"Hola, vi la casa en renta en Residencial La Esperanza, Zinacantepec ($18,500/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/1804425620849889"
+        },
+        {
+          id:"calimaya", op:"venta", name:"Casa en venta en Calimaya",
+          price:1990000, priceLabel:"Desde $1,990,000", per:"",
+          zone:"Calimaya", loc:"Calimaya",
+          specs:["2 habitaciones","2 baños","96 m² terreno","98 m² construcción","Desarrollo con amenidades"],
+          photos:["../assets/img/img-f63a661351f7.jpg","../assets/img/img-bcff3ff683d8.jpg","../assets/img/img-81496d66146b.jpg","../assets/img/img-7a0f40681d38.jpg","../assets/img/img-0227d15399b4.jpg"],
+          ficha:"../assets/img/img-9bc3a1abb55b.jpg",
+          alt:"Casa en venta en Calimaya, desde $1,990,000, 2 habitaciones",
+          feats:[
+            "2 habitaciones amplias, cada una con baño completo",
+            "Sala, comedor y cocina en concepto abierto",
+            "Cuarto de lavado; bodega exterior",
+            "20,000 m² de áreas verdes; pista para correr y andadores",
+            "Cancha de pádel, fútbol 7 y básquetbol",
+            "Pet Park; asadores, juegos infantiles y pérgolas",
+            "Gimnasio al aire libre",
+            "Precio desde $1,990,000"
+          ],
+          ctaWa:"Hola, vi la casa en venta en Calimaya (desde $1,990,000) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/981954324656231"
+        },
+        {
+          id:"casa-del-bosque", op:"venta", name:"Residencia en venta en Casa del Bosque",
+          price:11950000, priceLabel:"$11,950,000", per:"",
+          zone:"Metepec", loc:"Col. Llano Grande, Metepec · Paseo de los Sauces Oriente 1901, CP 52148",
+          specs:["4 recámaras","4 baños","304 m² terreno","450 m² construcción","Roof Top"],
+          photos:["../assets/img/img-9a2c5bdbbc87.jpg","../assets/img/img-fcb618941485.jpg","../assets/img/img-84f01e308d4a.jpg","../assets/img/img-2bd13c76cd39.jpg","../assets/img/img-020e43e2528a.jpg"],
+          ficha:"../assets/img/img-72d0019f08fe.jpg",
+          alt:"Residencia en venta en Casa del Bosque, Metepec, Col. Llano Grande",
+          feats:[
+            "4 recámaras, cada una con baño completo; principal con walk-in closet y balcón",
+            "Sala a doble altura; comedor con vista al jardín; sala de TV",
+            "Cocina equipada con barra de granito; coffee bar y área de bar",
+            "Jardín con acceso lateral; roof top",
+            "Cuarto de servicio y área de lavado",
+            "Amenidades: gimnasio, squash, jardín para eventos y sala de juegos",
+            "Mantenimiento $3,500/mes; jardinería $300/mes",
+            "Terreno 304 m²; construcción 450 m²"
+          ],
+          ctaWa:"Hola, vi la residencia en venta en Casa del Bosque, Metepec, Col. Llano Grande ($11,950,000) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/2086349395415079"
+        },
+        {
+          id:"cedros-9500", op:"renta", name:"Casa amueblada en privada Cedros 4000",
+          price:9500, priceLabel:"$9,500", per:"/mes",
+          zone:"Lerma", loc:"Privada Cedros 4000, Av. de las Partidas, Lerma",
+          specs:["3 recámaras","2.5 baños","Estudio o 4a recámara","2 autos","Amueblada"],
+          photos:["../assets/img/img-1a5398756c9d.jpg","../assets/img/img-f6e0fe421843.jpg","../assets/img/img-ce7a716281d1.jpg","../assets/img/img-5bb8ae79c128.jpg","../assets/img/img-a1f90c133f31.jpg"],
+          ficha:"../assets/img/img-6d8b84e92d27.jpg",
+          alt:"Casa amueblada en renta en privada Cedros 4000, Lerma",
+          feats:[
+            "3 recámaras + estudio o 4a recámara; 2.5 baños",
+            "Sala, comedor, cocina equipada y patio de servicio",
+            "Amueblada; se aceptan mascotas",
+            "Espacio para 2 autos; dentro de privada",
+            "Requisitos: depósito + renta + póliza jurídica"
+          ],
+          ctaWa:"Hola, vi la casa amueblada en privada Cedros 4000, Lerma ($9,500/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita."
+        },
+        {
+          id:"casa-6250000", op:"venta", name:"Casa en Torres y Tecnológico",
+          price:6250000, priceLabel:"Desde $6,250,000", per:"",
+          zone:"Torres y Tecnológico", loc:"Torres y Tecnológico",
+          specs:["4 recámaras","4.5 baños","160 m² terreno","242 m² constr.","3 autos"],
+          photos:["../assets/img/img-2ee6469c596e.jpg","../assets/img/img-3078002fed36.jpg","../assets/img/img-74a2df039c9e.jpg","../assets/img/img-d8821ea21efa.jpg","../assets/img/img-3630b20a3b8e.jpg"],
+          ficha:"../assets/img/img-85503d2560f6.jpg",
+          alt:"Casa en venta en Torres y Tecnológico, desde $6,250,000",
+          feats:[
+            "Planta baja: recámara con baño; sala-comedor abierto; cocina integral con barra de granito; medio baño; jardín central; 3 autos",
+            "Planta alta: sala de TV; 2 recámaras secundarias con baño; principal con vestidor y baño; área de lavado",
+            "Roof garden para reuniones y descanso",
+            "Privada con acceso controlado",
+            "A 6 min de la estación del Tren Interurbano"
+          ],
+          ctaWa:"Hola, vi la casa en venta en Torres y Tecnológico (desde $6,250,000) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/2495801964161582"
+        },
+        {
+          id:"sanchez-4950000", op:"venta", name:"Casa en venta en Sánchez, Toluca",
+          price:4950000, priceLabel:"$4,950,000", per:"",
+          zone:"Sánchez · Toluca — Por Díaz Mirón", loc:"Col. Sánchez, por Díaz Mirón, Toluca",
+          specs:["3 recámaras","2.5 baños","301 m² terreno","230 m² constr.","6 autos"],
+          photos:["../assets/img/img-34c7daa13759.jpg","../assets/img/img-f51d330580f3.jpg","../assets/img/img-8e483d8a0af8.jpg","../assets/img/img-ecf8a6c4cccc.jpg","../assets/img/img-a640d5863d5b.jpg","../assets/img/img-9e69c240cfc5.jpg","../assets/img/img-41bd902181e7.jpg","../assets/img/img-9ed81c6b931d.jpg","../assets/img/img-97861dd381fb.jpg"],
+          ficha:"../assets/img/img-002be1c1f538.jpg",
+          alt:"Casa en venta en Sánchez, Toluca, $4,950,000",
+          feats:[
+            "Local comercial independiente con medio baño; uso habitacional y comercial",
+            "3 recámaras; 2.5 baños; 2 plantas",
+            "Jardín amplio; cochera para 6 autos",
+            "Cocina integral de madera de pino; sala-comedor con barra desayunadora",
+            "Calentador solar y tinaco; tabique rojo cocido",
+            "Venta solo con recursos propios; documentación en regla"
+          ],
+          ctaWa:"Hola, vi la casa en venta en Sánchez, Toluca ($4,950,000) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/1443263611340900"
+        },
+        {
+          id:"casa-del-agua", op:"renta", name:"Casa en renta en Casa del Agua, Metepec",
+          price:28500, priceLabel:"$28,500", per:"/mes",
+          zone:"Casa del Agua · Metepec — A unos pasos de Tecnológico", loc:"Casa del Agua, Metepec",
+          specs:["3 recámaras","5 baños","4 autos","2 plantas"],
+          photos:["../assets/img/img-c310eee57df3.jpg","../assets/img/img-f3cc0cbc3c8d.jpg","../assets/img/img-f3ea6806996c.jpg","../assets/img/img-449e89a12bfd.jpg","../assets/img/img-2cec8b17f07f.jpg"],
+          ficha:"../assets/img/img-100064693fd9.jpg",
+          alt:"Casa en renta en Casa del Agua, Metepec, $28,500/mes",
+          feats:[
+            "3 recámaras con vestidor y baño completo",
+            "Sala de TV con balcón; cantina / área de juegos",
+            "Cocina integral equipada; área de asador",
+            "Jardín amplio con pasillo lateral",
+            "Cuarto de servicio con baño; bodega y clóset",
+            "Una recámara con ampliación de 2 espacios adicionales"
+          ],
+          ctaWa:"Hola, vi la casa en renta en Casa del Agua, Metepec ($28,500/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita.",
+          mp:"https://www.facebook.com/marketplace/item/1124053596916120"
+        },
+        {
+          id:"privada-43", op:"renta", name:"Casa en Privada 43",
+          price:19000, priceLabel:"$19,000", per:"/mes",
+          zone:"Zinacantepec", loc:"Privada 43, Zinacantepec",
+          specs:["3 recámaras","3.5 baños","Garage 2 autos","Cocina integral"],
+          photos:["../assets/img/privada-43-foto-01.jpg","../assets/img/privada-43-foto-03.jpg","../assets/img/privada-43-foto-07.jpg","../assets/img/privada-43-foto-06.jpg"],
+          ficha:"../assets/img/img-7ec26a3c6fa1.jpg",
+          alt:"Casa en Privada 43, Zinacantepec, $19,000/mes",
+          feats:[
+            "Renta amueblada: $19,000 al mes · Sin muebles: $15,000 al mes",
+            "3 recámaras, cocina integral, sala de TV y cuarto de servicio con baño",
+            "Patio con jardín, garage techado para 2 autos",
+            "Seguridad 24/7 y mantenimiento incluido",
+            "Fraccionamiento con fuente y juegos infantiles",
+            "También disponible en venta: $4,000,000"
+          ],
+          ctaWa:"Hola, vi la casa en Privada 43, Zinacantepec ($19,000/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita."
+        },
+        {
+          id:"bosques-de-ica", op:"renta", name:"Casa en Bosques de Ica Residencial",
+          price:14000, priceLabel:"$14,000", per:"/mes",
+          zone:"Zinacantepec", loc:"Bosques de Ica Residencial, San Luis Mextepec, Zinacantepec",
+          specs:["3 recámaras","2.5 baños","Cocina equipada","Estacionamiento 2 autos"],
+          photos:["../assets/img/bosques-de-ica-foto-01.jpg","../assets/img/bosques-de-ica-foto-02.jpg","../assets/img/bosques-de-ica-foto-03.jpg","../assets/img/bosques-de-ica-foto-04.jpg","../assets/img/bosques-de-ica-foto-05.jpg","../assets/img/bosques-de-ica-foto-06.jpg","../assets/img/bosques-de-ica-foto-07.jpg","../assets/img/bosques-de-ica-foto-08.jpg","../assets/img/bosques-de-ica-foto-09.jpg","../assets/img/bosques-de-ica-foto-10.jpg","../assets/img/bosques-de-ica-foto-11.jpg","../assets/img/bosques-de-ica-foto-12.jpg","../assets/img/bosques-de-ica-foto-13.jpg"],
+          maps:"https://www.google.com/maps?q=19.30374,-99.71813",
+          alt:"Casa en Bosques de Ica Residencial, Zinacantepec, $14,000/mes",
+          feats:[
+            "Casa como nueva, lista para habitar, en privada con vigilancia 24/7",
+            "3 recámaras: principal con baño y vestidor; 2 secundarias con clóset que comparten baño",
+            "Sala y comedor con excelente iluminación",
+            "Cocina equipada (estufa y campana); cuarto de lavado con boiler de 3 servicios",
+            "Patio con pérgola y muro verde; medio baño de visitas",
+            "Estacionamiento para 2 autos + área de visitas",
+            "Renta: $14,000 al mes — requiere póliza jurídica",
+            "También disponible en venta: $3,100,000 (acepta crédito bancario e Infonavit)"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1651633936459484",
+          ctaWa:"Hola, vi la casa en Bosques de Ica Residencial, Zinacantepec ($14,000/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita."
+        },
+        {
+          id:"los-sauces", op:"renta", name:"Casa en Los Sauces I",
+          price:9500, priceLabel:"$9,500", per:"/mes",
+          zone:"Toluca", loc:"Calle de los Ailes, Los Sauces I, Toluca",
+          specs:["2 recámaras","2 baños","Loft independiente","Garaje 1 auto"],
+          photos:["../assets/img/los-sauces-foto-01.jpg","../assets/img/los-sauces-foto-02.jpg","../assets/img/los-sauces-foto-03.jpg","../assets/img/los-sauces-foto-04.jpg","../assets/img/los-sauces-foto-05.jpg","../assets/img/los-sauces-foto-06.jpg","../assets/img/los-sauces-foto-07.jpg","../assets/img/los-sauces-foto-08.jpg","../assets/img/los-sauces-foto-09.jpg","../assets/img/los-sauces-foto-10.jpg","../assets/img/los-sauces-foto-11.jpg","../assets/img/los-sauces-foto-12.jpg","../assets/img/los-sauces-foto-13.jpg","../assets/img/los-sauces-foto-14.jpg","../assets/img/los-sauces-foto-15.jpg","../assets/img/los-sauces-foto-16.jpg","../assets/img/los-sauces-foto-17.jpg","../assets/img/los-sauces-foto-18.jpg","../assets/img/los-sauces-foto-19.jpg","../assets/img/los-sauces-foto-20.jpg","../assets/img/los-sauces-foto-21.jpg"],
+          maps:"https://www.google.com/maps?q=19.356103,-99.593615",
+          alt:"Casa en Los Sauces I, Toluca, $9,500/mes",
+          feats:[
+            "Casa de 3 niveles en privada con acceso de control eléctrico, a media cuadra de la avenida principal",
+            "2 recámaras con piso de madera y clósets; baño completo con tina (con jets)",
+            "Sala y comedor; cocina con alacenas de madera, estufa y campana",
+            "Patio de servicio y área de lavado con boiler; garaje para 1 auto",
+            "Último piso: loft independiente con baño, escalera de caracol y terraza en azotea",
+            "Sin muebles",
+            "Renta: $9,500 al mes — depósito + póliza jurídica"
+          ],
+          mp:"https://www.facebook.com/marketplace/item/1181730371024629",
+          ctaWa:"Hola, vi la casa en Los Sauces I, Toluca ($9,500/mes) en su catálogo. ¿Me pueden confirmar si está disponible? Quisiera agendar una visita."
+        }
+      ];
+      var count = document.getElementById("count");
+      var state = { op:"todas", zona:"todas", orden:"destacado" };
+
+      var pinSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+      var camSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
+
+      function waLink(p){
+        if (p.ctaWa) return "https://wa.me/" + WA + "?text=" + encodeURIComponent(p.ctaWa);
+        var msg = "Hola, me interesa esta propiedad del catálogo de Conecta Inmobiliaria: " +
+          p.name + " (" + (p.op === "renta" ? "Renta " : "Venta ") + p.priceLabel + (p.per || "") + ") en " + p.zone +
+          ". ¿Sigue disponible? Quisiera agendar una visita.";
+        return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+      }
+
+      var FICONS = {
+        area:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>',
+        bed:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>',
+        bath:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v1a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-1z"/><path d="M6 12V5.5A1.5 1.5 0 0 1 9 4.6"/><path d="M7 19l-.7 2M17 19l.7 2"/></svg>',
+        car:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.6-4.1A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.4L19 11"/><path d="M3 17v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4h-2.3"/><circle cx="7.2" cy="17.4" r="1.8"/><circle cx="16.8" cy="17.4" r="1.8"/><path d="M9 17.4h6M3 17.4h2.4M18.6 17.4H21"/></svg>'
+      };
+
+      function render(){
+        var list = PROPS.filter(function(p){
+          return (state.op === "todas" || p.op === state.op) &&
+                 (state.zona === "todas" || p.zone === state.zona);
+        });
+        if (state.orden === "menor") list = list.slice().sort(function(a,b){ return a.price - b.price; });
+        if (state.orden === "mayor") list = list.slice().sort(function(a,b){ return b.price - a.price; });
+
+        grid.innerHTML = "";
+        list.forEach(function(p){
+          var card = document.createElement("article");
+          card.className = "card";
+          var specs = p.specs.map(function(s){ return '<span class="spec">' + s + "</span>"; }).join("");
+          card.innerHTML =
+            '<div class="photo" data-video="' + p.id + '" role="button" tabindex="0" aria-label="Ver video de ' + p.name + '">' +
+              '<img src="' + p.photos[0] + '" alt="' + p.alt + '" loading="lazy" />' +
+              '<span class="badge ' + p.op + '">' + (p.op === "renta" ? "Renta" : "Venta") + "</span>" +
+              '<span class="nphotos">' + camSvg + " " + p.photos.length + (p.photos.length === 1 ? " foto" : " fotos") + "</span>" +
+              '<span class="playbadge"><span class="tri"></span> VIDEO</span>' +
+            "</div>" +
+            '<div class="body">' +
+              '<div class="price">' + p.priceLabel + (p.per ? " <small>" + p.per + "</small>" : "") + "</div>" +
+              "<h2>" + p.name + "</h2>" +
+              '<div class="loc">' + pinSvg + "<span>" + p.loc + "</span></div>" +
+              '<div class="specs">' + specs + "</div>" +
+              '<div class="actions">' +
+                '<a class="btn btn-wa" href="' + waLink(p) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+                '<button class="btn btn-ghost" type="button" data-open="' + p.id + '">Ver detalle</button>' +
+              "</div>" +
+              '<div class="actions2">' +
+                '<button class="btn btn-gold" type="button" data-video="' + p.id + '">▶ Ver video</button>' +
+                (p.ficha ? '<button class="btn btn-ghost" type="button" data-ficha="' + p.id + '">Ver ficha</button>' : "") +
+                (p.mp ? '<a class="btn btn-ghost" href="' + p.mp + '" target="_blank" rel="noopener">Marketplace</a>' : "") +
+                (p.maps ? '<a class="btn btn-ghost" href="' + p.maps + '" target="_blank" rel="noopener">Ver en Maps</a>' : "") +
+              "</div>" +
+            "</div>";
+          grid.appendChild(card);
+        });
+        empty.hidden = list.length > 0;
+      }
+
+      document.getElementById("segOp").addEventListener("click", function(e){
+        var b = e.target.closest("button[data-op]");
+        if (!b) return;
+        state.op = b.getAttribute("data-op");
+        var btns = this.querySelectorAll("button");
+        for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i] === b ? "true" : "false");
+        render();
+      });
+      document.getElementById("selZona").addEventListener("change", function(){ state.zona = this.value; render(); });
+      document.getElementById("selOrden").addEventListener("change", function(){ state.orden = this.value; render(); });
+
+      /* ---------- Detail ---------- */
+      var dlg = document.getElementById("dlg");
+      var dlgImg = document.getElementById("dlgImg");
+      var dlgVideo = document.getElementById("dlgVideo");
+      var dlgThumbs = document.getElementById("dlgThumbs");
+      var dlgFicha = document.getElementById("dlgFicha");
+      var dlgFichaImg = document.getElementById("dlgFichaImg");
+
+      function showFicha(p){
+        dlgVideo.pause();
+        dlgVideo.hidden = true;
+        dlgImg.hidden = true;
+        dlgFichaImg.src = p.ficha;
+        dlgFichaImg.alt = "Ficha de " + p.name;
+        dlgFicha.hidden = false;
+      }
+      function showVideo(p){
+        dlgFicha.hidden = true;
+        dlgImg.hidden = true;
+        dlgVideo.hidden = false;
+        dlgVideo.poster = p.photos[0];
+        if (dlgVideo.getAttribute("src") !== videoSrc(p)) dlgVideo.src = videoSrc(p);
+        var pr = dlgVideo.play();
+        if (pr && pr.catch) pr.catch(function(){});
+      }
+      function anuncioSrc(p){ return "../assets/" + p.id + "-anuncio.mp4"; }
+      function showAnuncio(p){
+        dlgFicha.hidden = true;
+        dlgImg.hidden = true;
+        dlgVideo.hidden = false;
+        dlgVideo.poster = p.photos[0];
+        if (dlgVideo.getAttribute("src") !== anuncioSrc(p)) dlgVideo.src = anuncioSrc(p);
+        var pr = dlgVideo.play();
+        if (pr && pr.catch) pr.catch(function(){});
+      }
+      function showPhoto(p, src){
+        dlgVideo.pause();
+        dlgVideo.hidden = true;
+        dlgFicha.hidden = true;
+        dlgImg.hidden = false;
+        dlgImg.src = src;
+        dlgImg.alt = p.alt;
+      }
+      function videoSrc(p){ return "../assets/" + p.id + "-video.mp4"; }
+
+      function openDetail(p, mode){
+        document.getElementById("dlgPrice").innerHTML = p.priceLabel + (p.per ? ' <small style="font-size:.95rem;color:var(--ink2)">' + p.per + "</small>" : "");
+        document.getElementById("dlgName").textContent = (p.op === "renta" ? "Renta · " : "Venta · ") + p.name;
+        document.getElementById("dlgLoc").innerHTML = pinSvg + "<span>" + p.loc + "</span>";
+        document.getElementById("dlgSpecs").innerHTML = p.specs.map(function(s){ return '<span class="spec">' + s + "</span>"; }).join("");
+        document.getElementById("dlgFeat").innerHTML = p.feats.map(function(f){ return "<li>" + f + "</li>"; }).join("");
+        var plH = document.getElementById("dlgPlantasH");
+        var pl = document.getElementById("dlgPlantas");
+        if (p.plantas) {
+          pl.innerHTML = p.plantas.map(function(f){ return "<li>" + f + "</li>"; }).join("");
+          pl.hidden = false; plH.hidden = false;
+        } else { pl.innerHTML = ""; pl.hidden = true; plH.hidden = true; }
+        var amBox = document.getElementById("dlgAmenBox");
+        if (p.amenidades) {
+          document.getElementById("dlgAmen").innerHTML = p.amenidades.map(function(a){ return '<span class="amen-chip">✓ ' + a + "</span>"; }).join("");
+          amBox.hidden = false;
+        } else { amBox.hidden = true; }
+        document.getElementById("dlgWa").href = waLink(p);
+        var mp = document.getElementById("dlgMp");
+        if (p.mp) { mp.href = p.mp; mp.style.display = ""; } else { mp.style.display = "none"; }
+        var maps = document.getElementById("dlgMaps");
+        if (p.maps) { maps.href = p.maps; maps.style.display = ""; } else { maps.style.display = "none"; }
+
+        dlgThumbs.innerHTML = "";
+        var vbtn = document.createElement("button");
+        vbtn.type = "button";
+        vbtn.className = "thumb-video";
+        vbtn.textContent = "▶ Video";
+        vbtn.setAttribute("aria-current", mode === "video" ? "true" : "false");
+        vbtn.setAttribute("aria-label", "Ver video de " + p.name);
+        vbtn.addEventListener("click", function(){
+          markCurrent(vbtn);
+          showVideo(p);
+        });
+        dlgThumbs.appendChild(vbtn);
+        if (p.anuncio) {
+          var abtn = document.createElement("button");
+          abtn.type = "button";
+          abtn.className = "thumb-video";
+          abtn.textContent = "▶ Anuncio";
+          abtn.setAttribute("aria-label", "Ver anuncio de " + p.name);
+          abtn.addEventListener("click", function(){ markCurrent(abtn); showAnuncio(p); });
+          dlgThumbs.appendChild(abtn);
+        }
+        if (p.ficha) {
+          var fbtn = document.createElement("button");
+          fbtn.type = "button";
+          fbtn.className = "thumb-video";
+          fbtn.textContent = "▤ Ficha";
+          fbtn.setAttribute("aria-current", mode === "ficha" ? "true" : "false");
+          fbtn.setAttribute("aria-label", "Ver ficha de " + p.name);
+          fbtn.addEventListener("click", function(){
+            markCurrent(fbtn);
+            showFicha(p);
+          });
+          dlgThumbs.appendChild(fbtn);
+        }
+        p.photos.forEach(function(src, i){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-current", mode === "fotos" && i === 0 ? "true" : "false");
+          b.setAttribute("aria-label", "Foto " + (i + 1) + " de " + p.name);
+          b.innerHTML = '<img src="' + src + '" alt="" loading="lazy" />';
+          b.addEventListener("click", function(){
+            markCurrent(b);
+            showPhoto(p, src);
+          });
+          dlgThumbs.appendChild(b);
+        });
+        function markCurrent(btn){
+          var all = dlgThumbs.querySelectorAll("button");
+          for (var j = 0; j < all.length; j++) all[j].setAttribute("aria-current", all[j] === btn ? "true" : "false");
+        }
+        dlgThumbs.style.display = "";
+        dlgImg.src = p.photos[0];
+        dlgImg.alt = p.alt;
+        dlgVideo.pause();
+        dlgVideo.removeAttribute("src");
+        dlgVideo.load();
+        dlgFicha.hidden = true;
+        if (mode === "video") { showVideo(p); }
+        else if (mode === "ficha" && p.ficha) { showFicha(p); }
+        else { dlgVideo.hidden = true; dlgImg.hidden = false; }
+        if (typeof dlg.showModal === "function") dlg.showModal();
+        if (mode === "video") showVideo(p);
+      }
+
+      function findProp(id){ return PROPS.filter(function(x){ return x.id === id; })[0]; }
+
+      grid.addEventListener("click", function(e){
+        var fb = e.target.closest("[data-ficha]");
+        if (fb) { var pf = findProp(fb.getAttribute("data-ficha")); if (pf) openDetail(pf, "ficha"); return; }
+        var vb = e.target.closest("[data-video]");
+        if (vb) { var pv = findProp(vb.getAttribute("data-video")); if (pv) openDetail(pv, "video"); return; }
+        var b = e.target.closest("button[data-open]");
+        if (!b) return;
+        var p = findProp(b.getAttribute("data-open"));
+        if (p) openDetail(p, "fotos");
+      });
+      grid.addEventListener("keydown", function(e){
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var vb = e.target.closest("[data-video]");
+        if (vb) { e.preventDefault(); var pv = findProp(vb.getAttribute("data-video")); if (pv) openDetail(pv, "video"); }
+      });
+      document.getElementById("dlgClose").addEventListener("click", function(){ dlg.close(); });
+      dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener("close", function(){ dlgVideo.pause(); });
+
+      render();
+    </script>
+
+<script>
+/* Nodo geométrico: parallax por scroll + tilt con dedo/mouse (el video gira solo en loop). */
+(function(){
+  var px = document.getElementById('heroPx');
+  var tilt = document.getElementById('heroTilt');
+  var hero = document.querySelector('.hero');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !px || !tilt || !hero) return;
+  var tX = 0, tY = 0, cX = 0, cY = 0;
+  function onScroll(){
+    var r = px.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2)));
+    px.style.transform = 'translateY(' + (-k * 18).toFixed(1) + 'px) rotate(' + (-k * 2).toFixed(2) + 'deg)';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  hero.addEventListener('pointermove', function(e){
+    var r = px.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    tY = nx * 8; tX = -ny * 6;
+  });
+  hero.addEventListener('pointerleave', function(){ tX = 0; tY = 0; });
+  (function tick(){
+    cX += (tX - cX) * 0.08; cY += (tY - cY) * 0.08;
+    tilt.style.transform = 'rotateX(' + cX.toFixed(2) + 'deg) rotateY(' + cY.toFixed(2) + 'deg)';
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+
+<!-- Botón flotante de WhatsApp + ventanita de chat -->
+<button class="wa-fab" id="waFab" type="button" aria-label="Chatear con Conecta Inmobiliaria" aria-expanded="false" aria-controls="waChat">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</button>
+<div class="wa-chat" id="waChat" role="dialog" aria-label="Chat con Conecta Inmobiliaria" hidden>
+  <div class="wa-chat-head">
+    <img src="img-nomo/nexo-avatar.png" alt="Nexo" />
+    <div class="who">
+      <b>Nexo</b>
+      <span><i></i>Conecta Inmobiliaria · En línea</span>
+    </div>
+    <button class="wa-chat-close" id="waChatClose" type="button" aria-label="Cerrar chat">&times;</button>
+  </div>
+  <div class="wa-chat-body" id="waChatBody">
+    <div class="wa-msg agent">¡Hola! Soy Nexo, tu agente de Conecta Inmobiliaria. Te ayudo a encontrar casa en Toluca, Metepec y alrededores. Pregúntame lo que quieras.</div>
+    <div class="wa-msg agent">¿Buscas rentar o comprar? También te puedo agendar una visita.</div>
+    <div class="wa-quick" id="waQuick">
+      <button type="button">Busco rentar</button>
+      <button type="button">Busco comprar</button>
+      <button type="button">Quiero agendar una visita</button>
+    </div>
+    <button class="wa-ask" id="waAsk" type="button">Pregúntale a Nexo</button>
+    <p class="wa-note">Tus mensajes se envían por WhatsApp para seguir ahí.</p>
+  </div>
+  <div class="wa-chat-input">
+    <input id="waChatInput" type="text" placeholder="Escribe tu mensaje…" autocomplete="off" aria-label="Escribe tu mensaje" />
+    <button class="wa-send" id="waChatSend" type="button" aria-label="Enviar por WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var WA_NUMBER = "527297023102";
+  var fab = document.getElementById("waFab");
+  var chat = document.getElementById("waChat");
+  var closeBtn = document.getElementById("waChatClose");
+  var body = document.getElementById("waChatBody");
+  var input = document.getElementById("waChatInput");
+  var sendBtn = document.getElementById("waChatSend");
+  var quick = document.getElementById("waQuick");
+  var ask = document.getElementById("waAsk");
+  if (!fab || !chat) return;
+
+  function openChat(){
+    chat.hidden = false;
+    fab.setAttribute("aria-expanded", "true");
+    input.focus();
+  }
+  function closeChat(){
+    chat.hidden = true;
+    fab.setAttribute("aria-expanded", "false");
+  }
+  fab.addEventListener("click", function(){
+    if (chat.hidden) openChat(); else closeChat();
+  });
+  closeBtn.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !chat.hidden) closeChat();
+  });
+
+  function addUserMsg(text){
+    var m = document.createElement("div");
+    m.className = "wa-msg user";
+    m.textContent = text;
+    body.insertBefore(m, document.querySelector(".wa-note"));
+    body.scrollTop = body.scrollHeight;
+  }
+  function sendToWhatsApp(text){
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+    window.open(url, "_blank", "noopener");
+  }
+  function send(text){
+    text = (text || "").trim();
+    if (!text) return;
+    addUserMsg(text);
+    input.value = "";
+    sendToWhatsApp(text);
+  }
+  sendBtn.addEventListener("click", function(){ send(input.value); });
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Enter") send(input.value);
+  });
+  quick.addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    send(b.textContent.trim());
+  });
+  if (ask) ask.addEventListener("click", function(){ input.focus(); });
+})();
+</script>
+</body>
+</html>
